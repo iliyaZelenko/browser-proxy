@@ -1,4 +1,4 @@
-// @vitest-environment node
+
 import { afterEach, afterAll, beforeAll, expect, it } from 'vitest'
 import { DeferredPromise } from '@open-draft/deferred-promise'
 import { HttpServer } from '@open-draft/test-server/http'

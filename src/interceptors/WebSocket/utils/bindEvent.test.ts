@@ -1,5 +1,5 @@
 /**
- * @vitest-environment node
+ * Browser-compatible WebSocket event binding utilities test.
  */
 import { it, expect } from 'vitest'
 import { bindEvent } from './bindEvent'
