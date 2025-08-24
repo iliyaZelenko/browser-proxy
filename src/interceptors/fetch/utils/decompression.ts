@@ -1,7 +1,5 @@
-// Import from an internal alias that resolves to different modules
-// depending on the environment. This way, we can keep the fetch interceptor
-// intact while using different strategies for Brotli decompression.
-import { BrotliDecompressionStream } from 'internal:brotli-decompress'
+// Browser-only decompression utilities
+// Note: Brotli decompression is not available in browsers without polyfills
 
 class PipelineStream extends TransformStream {
   constructor(
@@ -49,7 +47,10 @@ function createDecompressionStream(
       } else if (coding === 'deflate') {
         return transformers.concat(new DecompressionStream('deflate'))
       } else if (coding === 'br') {
-        return transformers.concat(new BrotliDecompressionStream())
+        // Brotli decompression is not natively supported in browsers
+        // Users would need to provide their own polyfill if needed
+        console.warn('Brotli decompression is not supported in browser environments')
+        transformers.length = 0
       } else {
         transformers.length = 0
       }
@@ -59,7 +60,7 @@ function createDecompressionStream(
     []
   )
 
-  return new PipelineStream(transformers)
+  return transformers.length > 0 ? new PipelineStream(transformers) : null
 }
 
 export function decompressResponse(

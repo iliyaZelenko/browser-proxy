@@ -54,6 +54,9 @@ export function readBlobToString(blob: Blob): Promise<string> {
   })
 }
 
+// Alias for compatibility
+export const readBlob = readBlobToString
+
 export function createXMLHttpRequest(
   middleware: (req: XMLHttpRequest) => void
 ): Promise<XMLHttpRequest> {

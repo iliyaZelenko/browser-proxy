@@ -27,11 +27,20 @@ export class BatchInterceptor<
   static symbol: symbol
 
   private interceptors: InterceptorList
+  private _name: string
 
   constructor(options: BatchInterceptorOptions<InterceptorList>) {
     BatchInterceptor.symbol = Symbol(options.name)
     super(BatchInterceptor.symbol)
     this.interceptors = options.interceptors
+    this._name = options.name
+  }
+
+  /**
+   * Get the name of this batch interceptor.
+   */
+  get name(): string {
+    return this._name
   }
 
   protected setup() {
