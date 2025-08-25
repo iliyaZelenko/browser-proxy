@@ -1,5 +1,5 @@
 /**
- * @vitest-environment node
+ * Browser-compatible WebSocket event utilities test.
  */
 import { describe, it, expect } from 'vitest'
 import { CancelableMessageEvent, CloseEvent } from './events'

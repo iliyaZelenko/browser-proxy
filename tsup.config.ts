@@ -1,28 +1,5 @@
 import { Options, defineConfig } from 'tsup'
 
-const nodeConfig: Options = {
-  entry: [
-    './src/index.ts',
-    './src/presets/node.ts',
-    './src/utils/node/index.ts',
-    './src/RemoteHttpInterceptor.ts',
-    './src/interceptors/ClientRequest/index.ts',
-    './src/interceptors/XMLHttpRequest/index.ts',
-    './src/interceptors/fetch/index.ts',
-  ],
-  outDir: './lib/node',
-  platform: 'node',
-  format: ['cjs', 'esm'],
-  sourcemap: true,
-  dts: true,
-  esbuildOptions(options) {
-    options.alias = {
-      [`internal:brotli-decompress`]:
-        './src/interceptors/fetch/utils/brotli-decompress.ts',
-    }
-  },
-}
-
 const browserConfig: Options = {
   entry: [
     './src/index.ts',
@@ -31,7 +8,7 @@ const browserConfig: Options = {
     './src/interceptors/fetch/index.ts',
     './src/interceptors/WebSocket/index.ts',
   ],
-  outDir: './lib/browser',
+  outDir: './lib',
   platform: 'browser',
   format: ['cjs', 'esm'],
   sourcemap: true,
@@ -44,4 +21,4 @@ const browserConfig: Options = {
   },
 }
 
-export default defineConfig([nodeConfig, browserConfig])
+export default defineConfig(browserConfig)

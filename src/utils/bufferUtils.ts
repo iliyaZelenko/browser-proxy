@@ -18,5 +18,5 @@ export function toArrayBuffer(array: Uint8Array): ArrayBuffer {
   return array.buffer.slice(
     array.byteOffset,
     array.byteOffset + array.byteLength
-  )
+  ) as ArrayBuffer
 }

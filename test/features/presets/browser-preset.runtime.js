@@ -1,5 +1,4 @@
-import { BatchInterceptor } from '@mswjs/interceptors'
-import browserInterceptors from '@mswjs/interceptors/presets/browser'
+import { BatchInterceptor, browserInterceptors } from '@mswjs/browser-interceptors'
 
 const interceptor = new BatchInterceptor({
   name: 'browser-preset-interceptor',
